@@ -6,7 +6,7 @@ import sys
 import datetime
 import shutil
 import subprocess
-from multiprocessing import Pool
+from multiprocessing import Pool, set_start_method
 
 import numpy as np
 from astropy.table import Table
@@ -143,6 +143,7 @@ print("Checking old vs new assignments", flush=True)
 tids_passl = []
 details_for_send = []
 if docheck:
+    set_start_method("fork")
     diff_names = []
     orig_names = []
     repro_names = []
